@@ -27,11 +27,17 @@ const usuarios = [
 
 
 export function validarUsuario (login, senha){
-    let resultado = "Usuário não encontrado.";
+   /* let resultado = "Usuário não encontrado.";
     usuarios.forEach(function(usuario) {
         if(usuario.login == login && usuario.senha == senha) {
             resultado = "Logado com sucesso.";
         }
     });
-    return resultado;
+    return resultado;*/ //abaixo outro exemplo
+    for (let usuario of usuarios){
+        if (usuario.login == login && usuario.senha == senha){
+            return 'Logado com sucesso.';
+        }
+    }
+    return 'Usuário não encontrado.';
 }
